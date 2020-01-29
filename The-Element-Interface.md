@@ -17,7 +17,29 @@ struct basic_context
    basic_context(basic_context const&) = default;
    basic_context& operator=(basic_context const&) = default;
 
-   elements::view&        view;
-   elements::canvas&      canvas;
+   elements::view&      view;
+   elements::canvas&    canvas;
+};
+```
+The `context` class inherits from `basic_context` and additionally includes a pointer to the "current" element being drawn, a pointer to its parent element in the elements hierarchy (that which contains it), and the element's `bounds` &#151;a rectangle that indicates where the element needs to be drawn. 
+
+Only one `element` member function takes in a `basic_context` argument, the `limits` member function (more on that later). Other than that, all the other `element` member functions take in a `context` argument. The reason for this is that the at the point where the `limits` is called, the element's position and parent-child relationships in the elements hierarchy have not been established yet.
+
+```
+class context : public basic_context
+{
+public:
+
+   context(context const& rhs, elements::rect bounds_);
+   context(context const& parent_, element* element_, elements::rect bounds_);
+   context(class view& view_, class canvas& canvas_, element* element_, elements::rect bounds_);
+   context(context const&) = default;
+   context& operator=(context const&) = default;
+
+   /*...*/
+
+   elements::element*   element;
+   context const*       parent;
+   elements::rect       bounds;
 };
 ```
