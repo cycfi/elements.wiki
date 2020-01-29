@@ -30,16 +30,16 @@ class context : public basic_context
 {
 public:
 
-   context(context const& rhs, elements::rect bounds_);
-   context(context const& parent_, element* element_, elements::rect bounds_);
-   context(class view& view_, class canvas& canvas_, element* element_, elements::rect bounds_);
+   context(context const& rhs, rect bounds_);
+   context(context const& parent_, element* element_, rect bounds_);
+   context(class view& view_, class canvas& canvas_, element* element_, rect bounds_);
    context(context const&) = default;
    context& operator=(context const&) = default;
 
    /*...*/
 
-   elements::element*   element;
-   context const*       parent;
-   elements::rect       bounds;
+   element*          element;
+   context const*    parent;
+   rect              bounds;
 };
 ```
