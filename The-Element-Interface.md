@@ -11,17 +11,17 @@ The `draw` interface above implies that you need to supply some "context" in ord
 The `context` class inherits from the `basic_context`, a struct which contains a reference to the `view` &#151;the main content view inside a window where elements are placed, and a `canvas` &#151;a drawing surface where the elements are drawn.
 
 ```
-   struct basic_context
-   {
-      basic_context(elements::view& view_, elements::canvas& canvas_)
-       : view(view_)
-       , canvas(canvas_)
-      {}
+struct basic_context
+{
+   basic_context(elements::view& view_, elements::canvas& canvas_)
+      : view(view_)
+      , canvas(canvas_)
+   {}
 
-      basic_context(basic_context const&) = default;
-      basic_context& operator=(basic_context const&) = default;
+   basic_context(basic_context const&) = default;
+   basic_context& operator=(basic_context const&) = default;
 
-      elements::view&        view;
-      elements::canvas&      canvas;
-   };
+   elements::view&        view;
+   elements::canvas&      canvas;
+};
 ```
