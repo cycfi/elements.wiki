@@ -1,0 +1,1 @@
+Welcome to the Elements wiki! This will be a more or less random collection of notes that will eventually become part of the documentation.
