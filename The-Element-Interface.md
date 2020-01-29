@@ -2,6 +2,26 @@ The `element` is the class that deals with the graphic representation of fine-gr
 
 ```virtual void draw(context const& ctx);```
 
-### context
+## context
 
-The `draw` interface above implies that you need to supply some "context" in order to draw an element. The `context` class provides information such as the element's `bounds` --a rectangle that indicates where the element needs to be drawn.
+The `draw` interface above implies that you need to supply some "context" in order to draw an element. The `context` class provides information such as the element's `bounds` --a rectangle that indicates where the element needs to be drawn. 
+
+### basic_context
+
+The `context` class inherits from the `basic_context`, a struct which contains a reference to the `view` --the main content view inside a window where elements are placed, and a `canvas` --a drawing surface where the elements are drawn.
+
+```
+   struct basic_context
+   {
+      basic_context(elements::view& view_, elements::canvas& canvas_)
+       : view(view_)
+       , canvas(canvas_)
+      {}
+
+      basic_context(basic_context const&) = default;
+      basic_context& operator=(basic_context const&) = default;
+
+      elements::view&        view;
+      elements::canvas&      canvas;
+   };
+```
