@@ -4,11 +4,11 @@ The `element` is the class that deals with the graphic representation of fine-gr
 
 ## context
 
-The `draw` interface above implies that you need to supply some "context" in order to draw an element. The `context` class provides information such as the element's `bounds` --a rectangle that indicates where the element needs to be drawn. 
+The `draw` interface above implies that you need to supply some "context" in order to draw an element. The `context` class provides information such as the element's `bounds` &#151;a rectangle that indicates where the element needs to be drawn. 
 
 ### basic_context
 
-The `context` class inherits from the `basic_context`, a struct which contains a reference to the `view` --the main content view inside a window where elements are placed, and a `canvas` --a drawing surface where the elements are drawn.
+The `context` class inherits from the `basic_context`, a struct which contains a reference to the `view` &#151;the main content view inside a window where elements are placed, and a `canvas` &#151;a drawing surface where the elements are drawn.
 
 ```
    struct basic_context
