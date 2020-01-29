@@ -13,11 +13,7 @@ The `context` class inherits from the `basic_context`, a struct which contains a
 ```
 struct basic_context
 {
-   basic_context(elements::view& view_, elements::canvas& canvas_)
-      : view(view_)
-      , canvas(canvas_)
-   {}
-
+   basic_context(elements::view& view_, elements::canvas& canvas_);
    basic_context(basic_context const&) = default;
    basic_context& operator=(basic_context const&) = default;
 
