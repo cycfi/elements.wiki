@@ -89,7 +89,7 @@ These member functions pertain to how an element is drawn as well as providing h
 Determines the minimum and maximum extents of an element. 
 
 ```c++
-view_limits     limits(basic_context const& ctx) const;
+virtual view_limits     limits(basic_context const& ctx) const;
 ```
 
 `view_limits` is a struct containing the minimum and maximum information.
@@ -127,6 +127,14 @@ Returns a pointer to the inner-most element that intersects point `p` or `nullpt
 
 ```c++
 virtual element*        hit_test(context const& ctx, point p);
+```
+
+### draw
+
+Draw the element. The context's `bounds` member specifies where the element should be drawn. The element should use the context's canvas member for drawing.
+
+```c++
+virtual void            draw(context const& ctx);
 ```
 
 ## Element Control Member Functions
