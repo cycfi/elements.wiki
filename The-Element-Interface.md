@@ -136,6 +136,13 @@ Draw the element. The context's `bounds` member specifies where the element shou
 ```c++
 virtual void            draw(context const& ctx);
 ```
+### layout
+
+As mentioned, by design, elements do not know about their location in the window. However, some elements may make use of the `layout` member function if it needs to update information necessary for drawing. For example, composite elements &#151;those that have children elements, may cache information about the coordinates of sub elements. The `layout` member function is called, prior to calling `draw`, to give the element a chance to prepare its children for drawing. The context's `bounds` member specifies the outermost bounds of the element. The composite element subdivides this area as appropriate for each of its children.
+
+```c++
+virtual void            layout(context const& ctx);
+```
 
 ## Element Control Member Functions
 ## Element Receiver Member Functions
