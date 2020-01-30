@@ -104,5 +104,13 @@ view_limits     limits(basic_context const& ctx) const;
 
 An element has a fixed size if `min == max`. An element is infinitely resizable if `max == full_extent`, where `full_extent` is a `constexpr` defined by the library.
 
+### stretch
+
+Determines how much an element can stretch horizontally and vertically relative to other elements in column or row (e.g. `vtile` and `htile`). If a row (or column) has more space allocated to it than the minimum required by all elements in that row (or column), as specified by the sum of all the minimum limits of each of the elements, then the resizable elements (see `limits` above) are stretched to fit the allocated space. The value returned by stretch dictates how much that element can stretch. The default is 1.0. A stretch value of 2.0 means that the element is twice as stretchable compared to all other elements in that row (or column), assuming the others have the default 1.0 stretch value.
+
+```c++
+virtual view_stretch    stretch() const;
+```
+
 ## Element Control Member Functions
 ## Element Receiver Member Functions
