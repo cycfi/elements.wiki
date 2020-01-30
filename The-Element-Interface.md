@@ -4,12 +4,9 @@ The `element` is the class that deals with the graphic representation of fine-gr
 virtual void draw(context const& ctx);
 ```
 
-## context
+## The Context
 
 The `draw` interface above implies that you need to supply some "context" in order to draw an element. The `context` class provides information such as the element's `bounds` &#151;a rectangle that indicates where the element needs to be drawn. 
-
-### basic_context
-
 The `context` class inherits from the `basic_context`, a struct which contains a reference to the `view` &#151;the main content view inside a window where elements are placed, and a `canvas` &#151;a drawing surface where the elements are drawn.
 
 ```c++
@@ -35,5 +32,51 @@ public:
    element*          element;
    context const*    parent;
    rect              bounds;
+};
+```
+## The Element
+
+```c++
+class element : public std::enable_shared_from_this<element>
+{
+public:
+
+   using element_ptr = std::shared_ptr<element>;
+   using element_const_ptr = std::shared_ptr<element const>;
+
+   /*...*/
+
+// Image
+
+   virtual view_limits     limits(basic_context const& ctx) const;
+   virtual view_stretch    stretch() const;
+   virtual element*        hit_test(context const& ctx, point p);
+   virtual void            draw(context const& ctx);
+   virtual void            layout(context const& ctx);
+   virtual bool            scroll(context const& ctx, point dir, point p);
+   virtual void            refresh(context const& ctx, element& element, int outward = 0);
+   void                    refresh(context const& ctx, int outward = 0) { refresh(ctx, *this, outward); }
+
+// Control
+
+   virtual element*        click(context const& ctx, mouse_button btn);
+   virtual void            drag(context const& ctx, mouse_button btn);
+   virtual bool            key(context const& ctx, key_info k);
+   virtual bool            text(context const& ctx, text_info info);
+   virtual bool            cursor(context const& ctx, point p, cursor_tracking status);
+
+   virtual bool            focus(focus_request r);
+   virtual element const*  focus() const;
+   virtual element*        focus();
+   virtual bool            is_control() const;
+
+// Receiver
+
+   virtual void            value(bool val);
+   virtual void            value(int val);
+   virtual void            value(double val);
+   virtual void            value(std::string val);
+
+   enum tracking { none, begin_tracking, while_tracking, end_tracking };
 };
 ```
