@@ -95,11 +95,11 @@ view_limits     limits(basic_context const& ctx) const;
 `view_limits` is a struct containing the minimum and maximum information.
 
 ```c++
-   struct view_limits
-   {
-      point    min;
-      point    max;
-   };
+struct view_limits
+{
+   point    min;
+   point    max;
+};
 ```
 
 An element has a fixed size if `min == max`. An element is infinitely resizable if `max == full_extent`, where `full_extent` is a `constexpr` defined by the library.
