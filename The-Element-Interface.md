@@ -34,7 +34,7 @@ public:
    rect              bounds;
 };
 ```
-## The Element
+## The Element Class
 
 ```c++
 class element : public std::enable_shared_from_this<element>
@@ -55,7 +55,7 @@ public:
    virtual void            layout(context const& ctx);
    virtual bool            scroll(context const& ctx, point dir, point p);
    virtual void            refresh(context const& ctx, element& element, int outward = 0);
-   void                    refresh(context const& ctx, int outward = 0) { refresh(ctx, *this, outward); }
+   void                    refresh(context const& ctx, int outward = 0);
 
 // Control
 
@@ -80,3 +80,29 @@ public:
    enum tracking { none, begin_tracking, while_tracking, end_tracking };
 };
 ```
+## Element Image Member Functions
+
+These member functions pertain to how an element is drawn as well as providing hints on how an element wants to be laid out.
+
+### limits
+
+Determines the minimum and maximum extents of an element. 
+
+```c++
+view_limits     limits(basic_context const& ctx) const;
+```
+
+`view_limits` is a struct containing the minimum and maximum information.
+
+```c++
+   struct view_limits
+   {
+      point    min;
+      point    max;
+   };
+```
+
+An element has a fixed size if `min == max`. An element is infinitely resizable if `max == full_extent`, where `full_extent` is a `constexpr` defined by the library.
+
+## Element Control Member Functions
+## Element Receiver Member Functions
