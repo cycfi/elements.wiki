@@ -121,5 +121,13 @@ struct view_stretch
 };
 ```
 
+### hit_test
+
+Returns a pointer to the inner-most element that intersects point `p` or `nullptr` if none.
+
+```c++
+virtual element*        hit_test(context const& ctx, point p);
+```
+
 ## Element Control Member Functions
 ## Element Receiver Member Functions
