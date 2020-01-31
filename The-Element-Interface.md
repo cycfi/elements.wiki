@@ -214,10 +214,30 @@ enum : uint16_t
 ```
 ### drag
 
-This member function is called after a mouse click, when the user drags the mouse. This will be called continuously while the mouse is being dragged. See `mouse_button` above for information about the `btn` argument.
+This member function is called after a mouse click, when the user drags the mouse. This will be called continuously while the mouse is being dragged. 
 
 ```c++
 virtual void            drag(context const& ctx, mouse_button btn);
+```
+See `mouse_button` above for information about the `btn` argument.
+
+### key
+
+Handle key events.
+
+```c++
+virtual bool            key(context const& ctx, key_info k);
+```
+
+`key_info` is a struct that provides the relevant information about the key event:
+
+```c++
+struct key_info
+{
+   key_code          key;
+   key_action        action;
+   int               modifiers;
+};
 ```
 
 ## Element Receiver Member Functions
