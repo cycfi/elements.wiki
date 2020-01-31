@@ -53,7 +53,6 @@ public:
    virtual element*        hit_test(context const& ctx, point p);
    virtual void            draw(context const& ctx);
    virtual void            layout(context const& ctx);
-   virtual bool            scroll(context const& ctx, point dir, point p);
    virtual void            refresh(context const& ctx, element& element, int outward = 0);
    void                    refresh(context const& ctx, int outward = 0);
 
@@ -64,6 +63,7 @@ public:
    virtual bool            key(context const& ctx, key_info k);
    virtual bool            text(context const& ctx, text_info info);
    virtual bool            cursor(context const& ctx, point p, cursor_tracking status);
+   virtual bool            scroll(context const& ctx, point dir, point p);
 
    virtual bool            focus(focus_request r);
    virtual element const*  focus() const;
@@ -131,7 +131,7 @@ virtual element*        hit_test(context const& ctx, point p);
 
 ### draw
 
-Draw the element. The context's `bounds` member specifies where the element should be drawn. The element should use the context's canvas member for drawing.
+Draw the element. The context's `bounds` member specifies where the element should be drawn. The element should use the context's canvas member for drawing. The `draw` member function should not be called directly or indirectly from other member functions, except from a parent's `draw` function, drawing its children. If you need to redraw an element from other member functions, call the `refresh` member function instead.
 
 ```c++
 virtual void            draw(context const& ctx);
@@ -142,6 +142,23 @@ As mentioned, by design, elements do not know about their location in the window
 
 ```c++
 virtual void            layout(context const& ctx);
+```
+### refresh
+
+Send a refresh request for a particular element to redraw it. This function essentially invalidates the bounds of the element and triggers a subsequent redraw of that area in the window. The `outward` argument specifies which of the element's parents should be refreshed. If for example, a margin element encloses an image element, and you want to refresh the image, including its margin, then specify an `outward` argument of 1. The default `outward` argument is 0.
+
+```c++
+virtual void            refresh(context const& ctx, element& element, int outward = 0);
+void                    refresh(context const& ctx, int outward = 0);
+```
+
+The second `refresh` member function simply forwards to the first, passing in a reference to `this` element.
+
+```c++
+void element::refresh(context const& ctx, int outward = 0) 
+{ 
+   refresh(ctx, *this, outward); 
+}
 ```
 
 ## Element Control Member Functions
