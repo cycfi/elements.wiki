@@ -162,4 +162,55 @@ void element::refresh(context const& ctx, int outward = 0)
 ```
 
 ## Element Control Member Functions
+
+### click
+
+Respond to a mouse button event. 
+
+```c++
+virtual element*        click(context const& ctx, mouse_button btn);
+```
+`mouse_button` is a struct that provides the relevant information.
+
+```c++
+struct mouse_button
+{
+   enum what { left, middle, right };
+
+   bool     down;
+   int      num_clicks;
+   what     state;
+   int      modifiers;
+   point    pos;
+};
+```
+
+* down: True if the mouse button is pressed, otherwise it is released.
+* num_clicks: The number of clicks (single click, double click, etc.)
+* state: Indicates whether the left, middle or right button is clicked.
+* modifiers: A bit mask that specifies which relevant keys are being pressed at the same time (see below).
+* pos: The current mouse position
+
+The `modifiers` member is a bit mask with these possible values:
+
+```c++
+enum : uint16_t
+{
+   mod_shift         = 0x0001,
+   mod_control       = 0x0002,
+
+   // mod_alt maps to the Alt key on PC keyboards
+   // and maps to the Option key on MacOS
+   mod_alt           = 0x0004,
+
+   // mod_super maps to the Windows key on PC keyboards
+   // and maps to the Command key on MacOS
+   mod_super         = 0x0008,
+
+   // mod_action maps to mod_control on Windows and Linux
+   // and maps to mod_super on MacOS
+   mod_action        = 0x0010,
+};
+```
+
 ## Element Receiver Member Functions
