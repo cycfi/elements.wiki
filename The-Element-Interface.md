@@ -212,5 +212,12 @@ enum : uint16_t
    mod_action        = 0x0010,
 };
 ```
+### drag
+
+This member function is called after a mouse click, when the user drags the mouse. This will be called continuously while the mouse is being dragged. See `mouse_button` above for information about the `btn` argument.
+
+```c++
+virtual void            drag(context const& ctx, mouse_button btn);
+```
 
 ## Element Receiver Member Functions
