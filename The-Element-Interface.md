@@ -489,7 +489,7 @@ virtual bool            is_control() const;
 ```
 ## Element Receiver Member Functions
 
-Elements such as buttons and sliders may have values. These member functions respond to value changes. For example, a slider accepts *normalized* values from 0.0 to 1.0. Assigning the slider a value of 0.5 will move its thumb to the middle position. Doing an element `refresh` (see `refresh` member function above) will ask elements to redraw the updated position.
+Elements such as buttons and sliders may have values. These member functions respond to value changes. For example, a slider accepts *normalized* values from 0.0 to 1.0. Assigning the slider a value of 0.5 will move its thumb to the middle position. Doing an element `refresh` (see `refresh` member function above) will ask elements to redraw the slider with the updated position.
 
 ```c++
 virtual void            value(bool val);
