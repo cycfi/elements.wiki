@@ -427,9 +427,22 @@ struct text_info
 
 ### cursor
 
+Handles cursor move events. This is called when the cursor hovers over an element. 
+
 ```c++
 virtual bool            cursor(context const& ctx, point p, cursor_tracking status);
 ```
+The point, `p`, specifies where the cursor position is. `cursor_tracking` is an enumeration that tells the element if the cursor is either entering, hovering, or leaving the element:
+
+```c++
+enum class cursor_tracking
+{
+   entering,   // Sent when the cursor is entering the element
+   hovering,   // Sent when the cursor is hovering over the element
+   leaving     // Sent when the cursor is leaving the element
+};
+```
+
 ### scroll
 
 ```c++
