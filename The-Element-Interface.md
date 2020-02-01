@@ -445,11 +445,17 @@ enum class cursor_tracking
 
 ### scroll
 
+Handle scroll-wheel or scroll gesture events.
+
 ```c++
 virtual bool            scroll(context const& ctx, point dir, point p);
 ```
 
+`dir` specifies the x/y direction. The point, `p`, specifies where the cursor position is.
+
 ### focus
+
+Some elements such as text entry boxes can become the focus. When an element becomes the focus, it will be the one receiving `key` and `text` inputs. 
 
 ```c++
 virtual bool            focus(focus_request r);
@@ -457,11 +463,31 @@ virtual element const*  focus() const;
 virtual element*        focus();
 ```
 
+Elements wanting to be focus should implement the first `focus` overload. Focus negoiations proceeds as follows:
+
+1) The element is asked if it can become the focus (`wants_focus`).
+2) The element begins focus (`begin_focus`).
+3) When the client clicks on something else that also wants to become focus, the current focus is asked to end focus (`end_focus`).
+
+This is specified in the `focus_request` enumeration below:
+
+c++```
+enum class focus_request
+{
+   wants_focus,
+   begin_focus,
+   end_focus
+};
+```
+
+The second and third `focus` overrides return the current focus. This is typically implemented by composite elements.
+
 ### is_control
+
+Return `true` if the element is a control element. A control element is an element that requires user interaction and implements one or more of the element control member functions.
 
 ```c++
 virtual bool            is_control() const;
 ```
-
 
 ## Element Receiver Member Functions
