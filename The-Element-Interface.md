@@ -409,13 +409,13 @@ enum : uint16_t
 
 ### text
 
-While `key` handles raw key events, `text` handles processed text entry, possibly managing multiple key presses and multi-language inputs. The prepared information is [UCS4](https://en.wikipedia.org/wiki/Universal_Coded_Character_Set) code point.
+While `key` handles raw key events, `text` handles processed text entry, possibly managing multiple key presses and multi-language inputs. The prepared text information is [UCS4](https://en.wikipedia.org/wiki/Universal_Coded_Character_Set) code point.
 
 ```c++
 virtual bool            text(context const& ctx, text_info info);
 ```
 
-`text_info` is a struct that contains the UCS4 code point and the same modifier bit mask as that of `key` (see key above):
+`text_info` is a struct that contains the UCS4 code point and the same modifier bit mask as that of `key` (see `key` above):
 
 ```c++
 struct text_info
