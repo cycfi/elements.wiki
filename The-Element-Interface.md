@@ -425,4 +425,30 @@ struct text_info
 };
 ```
 
+### cursor
+
+```c++
+virtual bool            cursor(context const& ctx, point p, cursor_tracking status);
+```
+### scroll
+
+```c++
+virtual bool            scroll(context const& ctx, point dir, point p);
+```
+
+### focus
+
+```c++
+virtual bool            focus(focus_request r);
+virtual element const*  focus() const;
+virtual element*        focus();
+```
+
+### is_control
+
+```c++
+virtual bool            is_control() const;
+```
+
+
 ## Element Receiver Member Functions
