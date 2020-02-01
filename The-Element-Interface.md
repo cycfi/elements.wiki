@@ -471,7 +471,7 @@ Elements wanting to be focus should implement the first `focus` overload. Focus 
 
 This is specified in the `focus_request` enumeration below:
 
-c++```
+```c++
 enum class focus_request
 {
    wants_focus,
