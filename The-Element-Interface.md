@@ -76,8 +76,6 @@ public:
    virtual void            value(int val);
    virtual void            value(double val);
    virtual void            value(std::string val);
-
-   enum tracking { none, begin_tracking, while_tracking, end_tracking };
 };
 ```
 ## Element Image Member Functions
@@ -489,5 +487,13 @@ Return `true` if the element is a control element. A control element is an eleme
 ```c++
 virtual bool            is_control() const;
 ```
-
 ## Element Receiver Member Functions
+
+Simple "leaf" elements such as buttons and sliders may have values. These member functions respond to value changes. For example, a slider accepts /normalized/ values from 0.0 to 1.0. Sending the slider a value of 0.5 will move its thumb to the middle position. Doing an element `refresh` (see `refresh` member function above) will ask elements to redraw the updated position.
+
+```c++
+virtual void            value(bool val);
+virtual void            value(int val);
+virtual void            value(double val);
+virtual void            value(std::string val);
+```
