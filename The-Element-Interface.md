@@ -223,7 +223,7 @@ See `mouse_button` above for information about the `btn` argument.
 
 ### key
 
-Handle key events.
+Handle raw key events.
 
 ```c++
 virtual bool            key(context const& ctx, key_info k);
@@ -404,6 +404,24 @@ enum : uint16_t
    // mod_action maps to mod_control on Windows and Linux
    // and maps to mod_super on MacOS
    mod_action        = 0x0010,
+};
+```
+
+### text
+
+While `key` handles raw key events, `text` handles processed text entry, possibly managing multiple key presses and multi-language inputs. The prepared information is [UCS4](https://en.wikipedia.org/wiki/Universal_Coded_Character_Set) code point.
+
+```c++
+virtual bool            text(context const& ctx, text_info info);
+```
+
+`text_info` is a struct that contains the UCS4 code point and the same modifier bit mask as that of `key` (see key above):
+
+```c++
+struct text_info
+{
+   uint32_t codepoint;
+   int      modifiers;
 };
 ```
 
