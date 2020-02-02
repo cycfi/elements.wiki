@@ -405,9 +405,11 @@ enum : uint16_t
 };
 ```
 
+`key` returns `true` if the element handled the key event.
+
 ### text
 
-While `key` handles raw key events, `text` handles processed text entry, possibly managing multiple key presses and multi-language inputs. The prepared text information is [UCS4](https://en.wikipedia.org/wiki/Universal_Coded_Character_Set) code point.
+While `key` handles raw key events, `text` handles processed text entry, possibly managing multiple key presses and multi-language inputs. The prepared text information is [UCS4](https://en.wikipedia.org/wiki/Universal_Coded_Character_Set) code point. `text` returns `true` if the element handled the text entry.
 
 ```c++
 virtual bool            text(context const& ctx, text_info info);
@@ -441,6 +443,8 @@ enum class cursor_tracking
 };
 ```
 
+`cursor` returns `true` if the element handled the cursor event.
+
 ### scroll
 
 Handle scroll-wheel or scroll gesture events.
@@ -449,7 +453,7 @@ Handle scroll-wheel or scroll gesture events.
 virtual bool            scroll(context const& ctx, point dir, point p);
 ```
 
-`dir` specifies the x/y direction. The point, `p`, specifies where the cursor position is.
+`dir` specifies the x/y direction. The point, `p`, specifies where the cursor position is. `scroll` returns `true` if the element handled the scroll event.
 
 ### focus
 
