@@ -455,7 +455,7 @@ Handle scroll-wheel or scroll gesture events.
 virtual bool            scroll(context const& ctx, point dir, point p);
 ```
 
-`dir` specifies the x/y direction. The point, `p`, specifies where the cursor position is. 
+The point, `p`, specifies where the cursor position is. The point, `dir`, specifies the horizontal (x) and vertical (y) direction &#151;how many pixels to move in the x and y axis. Negative means go up or left. positive means go down or right. Scrolling can be fractional for HDPI and also to allow inertia and acceleration.
 
 Returns `true` if the element handled the scroll event.
 
