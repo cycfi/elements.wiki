@@ -6,8 +6,7 @@ virtual void draw(context const& ctx);
 
 ## The Context
 
-The `draw` interface above implies that you need to supply some "context" in order to draw an element. The `context` class provides information such as the element's `bounds` &#151;a rectangle that indicates where the element needs to be drawn. 
-The `context` class inherits from the `basic_context`, a struct which contains a reference to the `view` &#151;the main content view inside a window where elements are placed, and a `canvas` &#151;a drawing surface where the elements are drawn.
+The `draw` interface above implies that you need to supply some "context" in order to draw an element. The `context` class provides information such as the element's `bounds`, a rectangle that indicates where the element needs to be drawn. The `context` class inherits from the `basic_context`, a struct which contains a reference to the `view` &mdash;the main content view inside a window where elements are placed, and a `canvas`, a drawing surface where the elements are drawn.
 
 ```c++
 struct basic_context
@@ -18,7 +17,7 @@ struct basic_context
    elements::canvas&    canvas;
 };
 ```
-The `context` class inherits from `basic_context` and additionally includes a pointer to the "current" element being drawn, a pointer to its parent element in the elements hierarchy (that which contains it), and the element's `bounds` &#151;a rectangle that indicates where the element needs to be drawn. 
+The `context` class inherits from `basic_context` and additionally includes a pointer to the "current" element being drawn, a pointer to its parent element in the elements hierarchy (that which contains it), and the element's `bounds`, a rectangle that indicates where the element needs to be drawn. 
 
 Only one `element` member function takes in a `basic_context` argument, the `limits` member function (more on that later). Other than that, all the other `element` member functions take in a `context` argument. The reason for this is that the at the point where the `limits` is called, the element's position and parent-child relationships in the elements hierarchy have not been established yet.
 
@@ -136,7 +135,7 @@ virtual void            draw(context const& ctx);
 ```
 ### layout
 
-As mentioned, by design, elements do not know about their location in the window. However, some elements may make use of the `layout` member function if it needs to update information necessary for drawing. For example, composite elements &#151;those that have children elements, may cache information about the coordinates of sub elements. The `layout` member function is called, prior to calling `draw`, to give the element a chance to prepare its children for drawing. The context's `bounds` member specifies the outermost bounds of the element. The composite element subdivides this area as appropriate for each of its children.
+As mentioned, by design, elements do not know about their location in the window. However, some elements may make use of the `layout` member function if it needs to update information necessary for drawing. For example, composite elements, those that have children elements, may cache information about the coordinates of sub elements. The `layout` member function is called, prior to calling `draw`, to give the element a chance to prepare its children for drawing. The context's `bounds` member specifies the outermost bounds of the element. The composite element subdivides this area as appropriate for each of its children.
 
 ```c++
 virtual void            layout(context const& ctx);
@@ -455,7 +454,7 @@ Handle scroll-wheel or scroll gesture events.
 virtual bool            scroll(context const& ctx, point dir, point p);
 ```
 
-The point, `p`, specifies where the cursor position is. The point, `dir`, specifies the horizontal (x) and vertical (y) direction &#151;how many pixels to move in the x and y axis. Negative means go up or left. positive means go down or right. Scrolling can be fractional for HDPI and also to allow inertial scrolling.
+The point, `p`, specifies where the cursor position is. The point, `dir`, specifies the horizontal (x) and vertical (y) direction, how many pixels to move in the x and y axis. Negative means go up or left. positive means go down or right. Scrolling can be fractional for HDPI and also to allow inertial scrolling.
 
 Returns `true` if the element handled the scroll event.
 
