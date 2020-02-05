@@ -58,6 +58,7 @@ std::shared_ptr<std::decay_t<Element>> share(Element&& e);
 
 template <typename Element>
 std::weak_ptr<Element> get(std::shared_ptr<Element> const& ptr);
+```
 
 ### type management
 
