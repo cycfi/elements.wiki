@@ -1,5 +1,165 @@
 ## widget factories
 
+### trivial widgets
+
+Empty widget, does nothing.
+
+```cpp
+element empty();
+```
+
+Simple box that just fills its area with solid color.
+
+```cpp
+box_element box(color color_);
+```
+
+Empty element which uses supplied functor as the implementation of drawing. `f` must match `void (context const&)`.
+
+```cpp
+template <typename F>
+basic_element<F> basic(F f);
+```
+
+### buttons
+
+Toggle button stays pressed after being clicked. Clicking it again releases it.
+
+Latching button stays pressed after being clicked. Can be released only programatically.
+
+```cpp
+template <typename Button, typename Label>
+Button make_button(Label&& label, color body_color = get_theme().default_button_color);
+
+template <typename Button>
+Button make_button(
+    std::string_view text,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+template <typename Button>
+Button make_button(
+    std::uint32_t icon_code,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+template <typename Button>
+Button make_button(
+    std::uint32_t icon_code,
+    std::string_view text,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+template <typename Button>
+Button make_button(
+    std::string_view text,
+    std::uint32_t icon_code,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+template <typename Button, typename Label>
+Button text_button(Label&& label, bool no_frame = false);
+
+template <typename Button>
+Button text_button(
+    std::string_view text,
+    float size = 1.0,
+    bool no_frame = false);
+
+template <typename Button>
+Button text_button(
+    std::uint32_t icon_code,
+    float size = 1.0,
+    bool no_frame = false);
+
+template <typename Button>
+Button text_button(
+    std::uint32_t icon_code,
+    std::string_view text,
+    float size = 1.0,
+    bool no_frame = false);
+
+template <typename Button>
+Button text_button(
+    std::string_view text,
+    std::uint32_t icon_code,
+    float size = 1.0,
+    bool no_frame = false);
+
+layered_button button(
+    std::string_view text,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+layered_button button(
+    std::uint32_t icon_code,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+layered_button button(
+    std::uint32_t icon_code,
+    std::string_view text,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+layered_button button(
+    std::string_view text,
+    std::uint32_t icon_code,
+    float size,
+    color body_color = get_theme().default_button_color);
+
+basic_toggle_button<> toggle_button(
+    std::string_view text,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+basic_toggle_button<> toggle_button(
+    std::uint32_t icon_code,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+basic_toggle_button<>
+toggle_button(
+    std::uint32_t icon_code,
+    std::string_view text,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+basic_toggle_button<> toggle_button(
+    std::string_view text,
+    std::uint32_t icon_code,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+basic_latching_button<> latching_button(
+    std::string_view text,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+basic_latching_button<> latching_button(
+    std::uint32_t icon_code,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+basic_latching_button<> latching_button(
+    std::uint32_t icon_code,
+    std::string_view text,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+basic_latching_button<> latching_button(
+    std::string_view text,
+    std::uint32_t icon_code,
+    float size = 1.0,
+    color body_color = get_theme().default_button_color);
+
+template <typename Subject>
+basic_toggle_button<proxy<Subject, basic_button>> toggle_button(Subject&& subject);
+
+template <typename Subject>
+proxy<Subject, basic_button> momentary_button(Subject&& subject);
+```
+
 ## widgets around other widgets
 
 ```cpp
