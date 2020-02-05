@@ -59,24 +59,5 @@ public:
 
                         template <typename F>
    void                 post(F f);
-
-private:
-
-   layer_composite      _content;
-
-   bool                 set_limits();
-
-   rect                 _dirty;
-   rect                 _current_bounds;
-   view_limits          _current_limits = { { 0, 0 }, { full_extent, full_extent} };
-   mouse_button         _current_button;
-   bool                 _is_focus = false;
-
-   using undo_stack_type = std::stack<undo_redo_task>;
-   undo_stack_type      _undo_stack;
-   undo_stack_type      _redo_stack;
-
-   io_context           _io;
-   io_context::work     _work;
 };
 ```
