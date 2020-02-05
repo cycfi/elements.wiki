@@ -1,4 +1,19 @@
-### Alignment
+## widget factories
+
+## widgets around other widgets
+
+```cpp
+template <std::size_t size, typename Subject>
+radial_marks_element<size, Subject> radial_marks(Subject&& subject);
+   
+// s... can be anything accepted by std::string ctor
+template <std::size_t size, typename Subject, typename... S>
+radial_labels_element<size, Subject, sizeof...(S)> radial_labels(Subject&& subject, float font_size, S&&... s);
+```
+
+## layout/size control
+
+### alignment
 
 Align an element verically or horizontally.
 
@@ -47,6 +62,44 @@ auto align_left_bottom(Subject&& subject);
 auto align_center_bottom(Subject&& subject);
 auto align_right_bottom(Subject&& subject);
 ```
+
+### size control
+
+```cpp
+template <typename Subject>
+size_element<Subject> fixed_size(point size, Subject&& subject);
+
+template <typename Subject>
+hsize_element<Subject> hsize(float width, Subject&& subject);
+
+template <typename Subject>
+vsize_element<Subject> vsize(float height, Subject&& subject);
+
+template <typename Subject>
+min_size_element<Subject> min_size(point size, Subject&& subject);
+
+template <typename Subject>
+hmin_size_element<Subject> hmin_size(float width, Subject&& subject);
+
+template <typename Subject>
+vmin_size_element<Subject> vmin_size(float height, Subject&& subject);
+
+template <typename Subject>
+vmin_size_element<Subject> vmin_size(float height, Subject&& subject);
+
+template <typename Subject>
+hstretch_element<Subject> hstretch(float stretch, Subject&& subject);
+
+template <typename Subject>
+vstretch_element<Subject> vstretch(float stretch, Subject&& subject);
+
+template <typename Subject>
+limit_element<Subject> limit(view_limits limits, Subject&& subject);
+
+template <typename Subject>
+scale_element<Subject> scale(float scale_, Subject&& subject);
+```
+
 
 ### lifetime management
 
