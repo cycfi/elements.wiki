@@ -1,5 +1,7 @@
 The `view` is the class that represents the content of a window and handles events related to presentation and user interaction. This is the main class that directly deals with the operating system's graphical user interface. The `view` is cross platform. The `view` inherits from `base_view` which implements necessary platform specific code for each supported environment.
 
+## The View Class
+
 ```c++
    struct context;
    class window;
@@ -66,24 +68,5 @@ The `view` is the class that represents the content of a window and handles even
 
                            template <typename F>
       void                 post(F f);
-
-   private:
-
-      layer_composite      _content;
-
-      bool                 set_limits();
-
-      rect                 _dirty;
-      rect                 _current_bounds;
-      view_limits          _current_limits = { { 0, 0 }, { full_extent, full_extent} };
-      mouse_button         _current_button;
-      bool                 _is_focus = false;
-
-      using undo_stack_type = std::stack<undo_redo_task>;
-      undo_stack_type      _undo_stack;
-      undo_stack_type      _redo_stack;
-
-      io_context           _io;
-      io_context::work     _work;
    };
 ```
