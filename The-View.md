@@ -1,5 +1,39 @@
 The `view` is the class that represents the content of a window and handles events related to presentation and user interaction. This is the main class that directly deals with the operating system's graphical user interface. The `view` is cross platform. The `view` inherits from `base_view` which implements necessary platform specific code for each supported environment.
 
+## The Base View Class
+
+```c++
+using host_view = /* platform-defined host view type */;
+using host_window = /* platform-defined host window type */;
+
+class base_view : non_copyable
+{
+public:
+
+                     base_view(host_view h);
+                     base_view(host_window h);
+   virtual           ~base_view();
+
+   virtual void      draw(cairo_t* ctx, rect area) {};
+   virtual void      click(mouse_button btn) {}
+   virtual void      drag(mouse_button btn) {}
+   virtual void      cursor(point p, cursor_tracking status) {}
+   virtual void      scroll(point dir, point p) {}
+   virtual void      key(key_info const& k) {}
+   virtual void      text(text_info const& info) {}
+   virtual void      focus(focus_request r) {}
+   virtual void      poll() {}
+
+   virtual void      refresh();
+   virtual void      refresh(rect area);
+
+   point             cursor_pos() const;
+   elements::size    size() const;
+   void              size(elements::size p);
+   host_view         host() const { return _view; }
+};
+```
+
 ## The View Class
 
 ```c++
