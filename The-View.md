@@ -1,38 +1,6 @@
 The `view` is the class that represents the content of a window and handles events related to presentation and user interaction. This is the main class that directly deals with the operating system's graphical user interface. The `view` is cross platform. The `view` inherits from `base_view` which implements necessary platform specific code for each supported environment.
 
-## The Base View Class
-
-```c++
-using host_view = /* platform-defined host view type */;
-using host_window = /* platform-defined host window type */;
-
-class base_view : non_copyable
-{
-public:
-
-                     base_view(host_view h);
-                     base_view(host_window h);
-   virtual           ~base_view();
-
-   virtual void      draw(cairo_t* ctx, rect area) {};
-   virtual void      click(mouse_button btn) {}
-   virtual void      drag(mouse_button btn) {}
-   virtual void      cursor(point p, cursor_tracking status) {}
-   virtual void      scroll(point dir, point p) {}
-   virtual void      key(key_info const& k) {}
-   virtual void      text(text_info const& info) {}
-   virtual void      focus(focus_request r) {}
-   virtual void      poll() {}
-
-   virtual void      refresh();
-   virtual void      refresh(rect area);
-
-   point             cursor_pos() const;
-   elements::size    size() const;
-   void              size(elements::size p);
-   host_view         host() const { return _view; }
-};
-```
+We do not normally deal with the `base_view` class. It is our hook to the operating system. Its interaction is solely with the `view` and the OS. As such, we will not document the `base_view` here as it is not part of the client public interface. There are also a number of `view` member functions that interact with the `base_view`  that the client does not care about. These will not be documented here. (Note to self: these should probably just be private).
 
 ## The View Class
 
@@ -48,18 +16,7 @@ public:
                         view(window& win);
                         ~view();
 
-   virtual void         draw(cairo_t* ctx, rect area) override;
-   virtual void         click(mouse_button btn) override;
-   virtual void         drag(mouse_button btn) override;
-   virtual void         cursor(point p, cursor_tracking status) override;
-   virtual void         scroll(point dir, point p) override;
-   virtual void         key(key_info const& k) override;
-   virtual void         text(text_info const& info) override;
-   virtual void         focus(focus_request r) override;
-   virtual void         poll() override;
-
-   void                 layout();
-   void                 layout(element &element);
+   /***/
 
    virtual void         refresh() override;
    virtual void         refresh(rect area) override;
