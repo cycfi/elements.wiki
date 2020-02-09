@@ -162,12 +162,12 @@ void element::refresh(context const& ctx, int outward = 0)
 
 ### click
 
-Respond to a mouse button event. 
+Respond to a mouse button event. Returns the innermost element being clicked or `nullptr` if none. The innermost element is the one that actually acts on the click event.
 
 ```c++
 virtual element*        click(context const& ctx, mouse_button btn);
 ```
-`mouse_button` is a struct that provides the relevant information.
+`mouse_button` is a struct that provides the relevant information. 
 
 ```c++
 struct mouse_button
