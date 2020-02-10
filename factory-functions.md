@@ -286,3 +286,12 @@ indirect<shared_element<Element>> hold(std::shared_ptr<Element> rhs);
 
 indirect<shared_element<element>> hold_any(std::shared_ptr<element> rhs);
 ```
+
+### behavior management
+
+Create an element which will intercept key events before the supplied subject handles them. Has public `std::function<bool(key_info)> on_key` member. If this handler returns `true`, the subject element will not receive the event.
+
+```cpp
+template <typename Subject>
+key_intercept_element<Subject> key_intercept(Subject&& subject);
+```
