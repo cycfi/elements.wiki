@@ -223,6 +223,50 @@ auto align_center_bottom(Subject&& subject);
 auto align_right_bottom(Subject&& subject);
 ```
 
+### margins
+
+Add a margin `{left, top, right, bottom}` around supplied `subject`.
+
+```cpp
+template <typename Subject>
+margin_element<rect, Subject> margin(rect margin_, Subject&& subject)
+```
+
+extra margin wrappers (default margin is `0`):
+
+```cpp
+//     left_margin_rect(x)    == rect(x, 0, 0, 0)
+//    right_margin_rect(x)    == rect(0, 0, x, 0)
+//      top_margin_rect(y)    == rect(0, y, 0, 0)
+//   bottom_margin_rect(y)    == rect(0, 0, 0, y)
+// left_top_margin_rect(x, y) == rect(x, y, 0, 0)
+//    xside_margin_rect(x)    == rect(x, 0, x, 0)
+//    xside_margin_rect(l, r) == rect(l, 0, r, 0)
+//    yside_margin_rect(y)    == rect(0, y, 0, y)
+//    yside_margin_rect(t, b) == rect(0, t, 0, b)
+
+template <typename Subject>
+margin_element<left_margin_rect, Subject> left_margin(left_margin_rect margin_, Subject&& subject);
+
+template <typename Subject>
+margin_element<right_margin_rect, Subject> right_margin(right_margin_rect margin_, Subject&& subject);
+
+template <typename Subject>
+margin_element<top_margin_rect, Subject> top_margin(top_margin_rect margin_, Subject&& subject);
+
+template <typename Subject>
+margin_element<bottom_margin_rect, Subject> bottom_margin(bottom_margin_rect margin_, Subject&& subject);
+
+template <typename Subject>
+margin_element<left_top_margin_rect, Subject> left_top_margin(left_top_margin_rect margin_, Subject&& subject);
+
+template <typename Subject>
+margin_element<xside_margin_rect, Subject> xside_margin(xside_margin_rect margin_, Subject&& subject);
+
+template <typename Subject>
+margin_element<yside_margin_rect, Subject> yside_margin(yside_margin_rect margin_, Subject&& subject);
+```
+
 ### size control
 
 ```cpp
@@ -259,7 +303,6 @@ limit_element<Subject> limit(view_limits limits, Subject&& subject);
 template <typename Subject>
 scale_element<Subject> scale(float scale_, Subject&& subject);
 ```
-
 
 ### lifetime management
 
