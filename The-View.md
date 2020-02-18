@@ -45,10 +45,11 @@ public:
    void                 remove(element_ptr e);
 
    view_limits          limits() const;
-   mouse_button         current_button() const;
 
    using change_limits_function = std::function<void(view_limits limits_)>;
    change_limits_function on_change_limits;
+
+   mouse_button         current_button() const;
 
    using io_context = boost::asio::io_context;
    io_context&          io();
@@ -179,3 +180,48 @@ void                 remove(element_ptr e);
 ```
 
 When an element is added, it will become the top-most layer. Dynamically adding and removing elements makes it possible to have temporary elements such as pop-up menus.
+
+### Miscellaneous Functions
+
+Get the current view limits. The limits determine the minimum and maximum extents of the view. view_limits is a struct containing the minimum and maximum information.
+
+```c++
+struct view_limits
+{
+   point    min;
+   point    max;
+};
+```
+
+The view has a fixed size if `min` == `max`. The view is infinitely resizable if `max` == `full_extent`, where `full_extent` is a `constexpr` defined by the library.
+
+```c++
+view_limits          limits() const;
+```
+To get notified when the view limits change, assign a callback function to the view's `on_change_limits` member:
+
+```c++
+using change_limits_function = std::function<void(view_limits limits_)>;
+change_limits_function on_change_limits;
+```
+
+Get information about the current mouse button:
+
+```c++
+mouse_button         current_button() const;
+```
+
+`mouse_button` is a struct that provides the relevant information.
+
+```c++
+struct mouse_button
+{
+   enum what { left, middle, right };
+
+   bool     down;
+   int      num_clicks;
+   what     state;
+   int      modifiers;
+   point    pos;
+};
+```
