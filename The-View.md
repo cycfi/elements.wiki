@@ -74,43 +74,72 @@ Construct a view from a `window`. The view created will be the window's main con
 Refresh the entire `view`:
 
 ```c++
-   virtual void         refresh() override;
+virtual void         refresh() override;
 ```
 
 Refresh an area in the `view`:
 
 ```c++
-   virtual void         refresh(rect area) override;
+virtual void         refresh(rect area) override;
 ```
 
 Refresh a particular element in the `view`:
 
 ```c++
-   void                 refresh(element& element);
+void                 refresh(element& element);
 ```
 
 Refresh the bounds specified in the given `context`:
 
 ```c++
-   void                 refresh(context const& ctx);
+void                 refresh(context const& ctx);
 ```
 
 Check if a `view` needs to be refreshed:
 
 ```c++
-   rect                 dirty() const;
+rect                 dirty() const;
 ```
 
 ### Undo, Redo Functions
 
-   struct undo_redo_task
-   {
-      std::function<void()> undo;
-      std::function<void()> redo;
-   };
+The view maintains Undo and Redo stacks. An Undo and Redo tasks are generic c++ lambda functions that can be called in order to modify the state of an `element` or rewind it to a prior state. These tasks are captured in the `undo_redo_task` structure:
 
-   void                 add_undo(undo_redo_task t);
-   bool                 has_undo();
-   bool                 has_redo();
-   bool                 undo();
-   bool                 redo();
+```c++
+struct undo_redo_task
+{
+   std::function<void()> undo;
+   std::function<void()> redo;
+};
+```
+
+Add Undo and Redo tasks:
+
+```c++
+void                 add_undo(undo_redo_task t);
+```
+
+Check if there's a pending Undo task (i.e. if the Undo stack is not empty):
+
+```c++
+bool                 has_undo();
+```
+
+Check if there's a pending Redo task (i.e. if the Redo stack is not empty):
+
+```c++
+bool                 has_redo();
+```
+
+Apply the latest Undo task. After application, this Undo task is then added to the top of the Redo stack:
+
+```c++
+bool                 undo();
+```
+
+Apply the latest Redo task. After application, this Redo task is then added to the top of the Undo stack:
+
+```c++
+bool                 redo();
+```
+
