@@ -12,7 +12,6 @@ class idle_tasks;
 class view : public base_view
 {
 public:
-                        view(host_view h);
                         view(window& win);
                         ~view();
 
@@ -61,3 +60,57 @@ public:
    void                 post(F f);
 };
 ```
+## View Member Functions
+
+### Constructor
+
+```c++
+view(window& win);
+```
+Construct a view from a `window`. The view created will be the window's main content view.
+
+### Refresh Functions
+
+Refresh the entire `view`:
+
+```c++
+   virtual void         refresh() override;
+```
+
+Refresh an area in the `view`:
+
+```c++
+   virtual void         refresh(rect area) override;
+```
+
+Refresh a particular element in the `view`:
+
+```c++
+   void                 refresh(element& element);
+```
+
+Refresh the bounds specified in the given `context`:
+
+```c++
+   void                 refresh(context const& ctx);
+```
+
+Check if a `view` needs to be refreshed:
+
+```c++
+   rect                 dirty() const;
+```
+
+### Undo, Redo Functions
+
+   struct undo_redo_task
+   {
+      std::function<void()> undo;
+      std::function<void()> redo;
+   };
+
+   void                 add_undo(undo_redo_task t);
+   bool                 has_undo();
+   bool                 has_redo();
+   bool                 undo();
+   bool                 redo();
