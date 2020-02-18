@@ -74,7 +74,7 @@ public:
    virtual void            value(bool val);
    virtual void            value(int val);
    virtual void            value(double val);
-   virtual void            value(std::string val);
+   virtual void            value(std::string_view val);
 };
 ```
 ## Element Image Member Functions
@@ -502,5 +502,5 @@ Elements such as buttons and sliders may have values. These member functions res
 virtual void            value(bool val);
 virtual void            value(int val);
 virtual void            value(double val);
-virtual void            value(std::string val);
+virtual void            value(std::string_view val);
 ```
