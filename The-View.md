@@ -158,9 +158,9 @@ bool                 redo();
 
 ### Content management
  
-### content 
-
 These functions manage the elements contained in the `view`. The `content` of the view typically contains multiple layers, much like typical graphics applications. The `content` is a vector or array like container that holds the layers. The element at index 0 is the bottom-most layer.
+
+### content 
 
 Get the view's content:
 
@@ -185,6 +185,7 @@ Note that the content is taken by [rvalue reference](http://www.open-std.org/jtc
       }
    );
 ```
+
 Take note that the initializer list is taken in reverse, such as the top element is intuitively at the top of the list. Recall that actually, the element at index 0 is the bottom-most layer. The elements in the list are reversed before placing them in the layers' container.
 
 Add or remove elements:
