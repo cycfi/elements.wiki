@@ -155,6 +155,9 @@ Apply the latest Redo task. After application, this Redo task is then added to t
 ```c++
 bool                 redo();
 ```
+
+### Content management
+ 
 ### content 
 
 These functions manage the elements contained in the `view`. The `content` of the view typically contains multiple layers, much like typical graphics applications. The `content` is a vector or array like container that holds the layers. The element at index 0 is the bottom-most layer.
