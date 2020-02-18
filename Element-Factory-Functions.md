@@ -175,7 +175,7 @@ template <typename Subject>
 proxy<Subject, basic_button> momentary_button(Subject&& subject);
 ```
 
-## Decorator Elements (elements around other elements)
+## Decorator Elements
 
 ```cpp
 template <std::size_t size, typename Subject>
