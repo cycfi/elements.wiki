@@ -14,11 +14,26 @@ Simple box that just fills its area with solid color.
 box_element box(color color_);
 ```
 
-Empty element which uses supplied functor as the implementation of drawing. `f` must match `void (context const&)`.
+A blank element which uses supplied functor as the implementation of drawing. `f` must match `void (context const&)`.
 
 ```cpp
 template <typename F>
 basic_element<F> basic(F f);
+```
+
+Example:
+
+```c++
+auto golden_box = basic(
+   [](context const& ctx)
+   {
+      auto& c = ctx.canvas;
+      c.begin_path();
+      c.round_rect(ctx.bounds, 4);
+      c.fill_style(colors::gold.opacity(0.8));
+      c.fill();
+   }
+);
 ```
 
 ### buttons
