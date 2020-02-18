@@ -1,4 +1,4 @@
-## widget factories
+## Element Factories
 
 ### trivial widgets
 
