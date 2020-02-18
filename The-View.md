@@ -142,4 +142,36 @@ Apply the latest Redo task. After application, this Redo task is then added to t
 ```c++
 bool                 redo();
 ```
+### Content Management
 
+These functions manage the elements contained in the `view`. The `content` of the view typically contains multiple layers, much like typical graphics applications. The `content` is a vector or array like container that holds the layers. The element at index 0 is the bottom-most layer.
+
+Get the view's content:
+
+```c++
+content_type&        content();
+content_type const&  content() const;
+```
+
+Set the view's content:
+
+```c++
+void                 content(layers_type&& layers);
+```
+
+Note that the content is taken by [rvalue reference](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2027.html). The typical usage makes use of [initializer-lists](https://en.cppreference.com/w/cpp/utility/initializer_list) as shown in this example:
+
+```c++
+   view_.content(
+      {
+         share(main_content), // The main content element
+         share(background).   // The background element
+      }
+   );
+```
+Take note that the initializer list is taken in reverse, such as the top element is intuitively at the top of the list. Recall that actually, the element at index 0 is the bottom-most layer.
+
+```c++
+void                 add(element_ptr e);
+void                 remove(element_ptr e);
+```
