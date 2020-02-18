@@ -106,6 +106,8 @@ rect                 dirty() const;
 
 ### Undo, Redo Functions
 
+This is provided as a mechanism for the view's elements. The `view` client does not normally deal with this. 
+
 The view maintains Undo and Redo stacks. Undo and Redo tasks are generic c++ lambda functions that can be called in order to rewind an `element` to a prior state or redo what was previously undone. These tasks are captured in the `undo_redo_task` structure:
 
 ```c++
