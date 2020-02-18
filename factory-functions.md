@@ -14,7 +14,7 @@ Simple box that just fills its area with solid color.
 box_element box(color color_);
 ```
 
-A blank element which uses supplied functor as the implementation of drawing. `f` must match `void (context const&)`.
+A blank element which uses supplied function object as the implementation for drawing. `f` must match `void (context const&)`.
 
 ```cpp
 template <typename F>
