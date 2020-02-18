@@ -2,7 +2,7 @@
 
 ### trivial widgets
 
-Empty widget, does nothing.
+The empty element is an infinitely resizable element that does nothing. It is good for filling up empty spaces.
 
 ```cpp
 element empty();
