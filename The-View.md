@@ -70,7 +70,7 @@ view(window& win);
 ```
 Construct a view from a `window`. The view created will be the window's main content view.
 
-### Refresh Functions
+### refresh
 
 Refresh the entire `view`:
 
@@ -96,6 +96,8 @@ Refresh the bounds specified in the given `context`:
 void                 refresh(context const& ctx);
 ```
 
+### dirty
+
 Check if a `view` needs to be refreshed:
 
 ```c++
@@ -114,11 +116,15 @@ struct undo_redo_task
 };
 ```
 
+### add_undo
+
 Add Undo and Redo tasks:
 
 ```c++
 void                 add_undo(undo_redo_task t);
 ```
+
+### has_undo
 
 Check if there's a pending Undo task (i.e. if the Undo stack is not empty):
 
@@ -126,11 +132,15 @@ Check if there's a pending Undo task (i.e. if the Undo stack is not empty):
 bool                 has_undo();
 ```
 
+### has_redo
+
 Check if there's a pending Redo task (i.e. if the Redo stack is not empty):
 
 ```c++
 bool                 has_redo();
 ```
+
+### undo
 
 Apply the latest Undo task. After application, this Undo task is then added to the top of the Redo stack:
 
@@ -138,12 +148,14 @@ Apply the latest Undo task. After application, this Undo task is then added to t
 bool                 undo();
 ```
 
+### redo
+
 Apply the latest Redo task. After application, this Redo task is then added to the top of the Undo stack:
 
 ```c++
 bool                 redo();
 ```
-### Content Management
+### content 
 
 These functions manage the elements contained in the `view`. The `content` of the view typically contains multiple layers, much like typical graphics applications. The `content` is a vector or array like container that holds the layers. The element at index 0 is the bottom-most layer.
 
@@ -174,6 +186,8 @@ Take note that the initializer list is taken in reverse, such as the top element
 
 Add or remove elements:
 
+### add, remove
+
 ```c++
 void                 add(element_ptr e);
 void                 remove(element_ptr e);
@@ -181,7 +195,7 @@ void                 remove(element_ptr e);
 
 When an element is added, it will become the top-most layer. Dynamically adding and removing elements makes it possible to have temporary elements such as pop-up menus.
 
-### Miscellaneous Functions
+### limits
 
 Get the current view limits. The limits determine the minimum and maximum extents of the view. view_limits is a struct containing the minimum and maximum information.
 
@@ -198,12 +212,17 @@ The view has a fixed size if `min` == `max`. The view is infinitely resizable if
 ```c++
 view_limits          limits() const;
 ```
+
+### on_change_limits
+
 To get notified when the view limits change, assign a callback function to the view's `on_change_limits` member:
 
 ```c++
 using change_limits_function = std::function<void(view_limits limits_)>;
 change_limits_function on_change_limits;
 ```
+
+### current_button
 
 Get information about the current mouse button:
 
