@@ -36,7 +36,7 @@ auto golden_box = basic(
 );
 ```
 
-### buttons
+### Buttons
 
 Toggle button stays pressed after being clicked. Clicking it again releases it.
 
