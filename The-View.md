@@ -169,9 +169,13 @@ Note that the content is taken by [rvalue reference](http://www.open-std.org/jtc
       }
    );
 ```
-Take note that the initializer list is taken in reverse, such as the top element is intuitively at the top of the list. Recall that actually, the element at index 0 is the bottom-most layer.
+Take note that the initializer list is taken in reverse, such as the top element is intuitively at the top of the list. Recall that actually, the element at index 0 is the bottom-most layer. The elements in the list are reversed before placing them in the layers' container.
+
+Add or remove elements:
 
 ```c++
 void                 add(element_ptr e);
 void                 remove(element_ptr e);
 ```
+
+When an element is added, it will become the top-most layer. Dynamically adding and removing elements makes it possible to have temporary elements such as pop-up menus.
