@@ -1,6 +1,6 @@
 ## Element Factories
 
-### trivial widgets
+### Trivial Elements
 
 The empty element is an infinitely resizable element that does nothing. It is good for filling up empty spaces.
 
@@ -175,7 +175,7 @@ template <typename Subject>
 proxy<Subject, basic_button> momentary_button(Subject&& subject);
 ```
 
-## widgets around other widgets
+## Decorator Elements (elements around other elements)
 
 ```cpp
 template <std::size_t size, typename Subject>
@@ -186,9 +186,9 @@ template <std::size_t size, typename Subject, typename... S>
 radial_labels_element<size, Subject, sizeof...(S)> radial_labels(Subject&& subject, float font_size, S&&... s);
 ```
 
-## layout/size control
+## Layout and Size Control
 
-### alignment
+### Alignment
 
 Align an element verically or horizontally.
 
@@ -224,7 +224,7 @@ template <typename Subject>
 valign_element<Subject> align_bottom(Subject&& subject);
 ```
 
-extra alignment wrappers:
+Extra Alignment Wrappers:
 
 ```cpp
 auto align_left_top(Subject&& subject);
@@ -238,7 +238,7 @@ auto align_center_bottom(Subject&& subject);
 auto align_right_bottom(Subject&& subject);
 ```
 
-### margins
+### Margins
 
 Add a margin `{left, top, right, bottom}` around supplied `subject`.
 
@@ -247,7 +247,7 @@ template <typename Subject>
 margin_element<rect, Subject> margin(rect margin_, Subject&& subject)
 ```
 
-extra margin wrappers (default margin is `0`):
+Extra margin wrappers (default margin is `0`):
 
 ```cpp
 //     left_margin_rect(x)    == rect(x, 0, 0, 0)
@@ -282,7 +282,7 @@ template <typename Subject>
 margin_element<yside_margin_rect, Subject> yside_margin(yside_margin_rect margin_, Subject&& subject);
 ```
 
-### size control
+### Size Control
 
 ```cpp
 template <typename Subject>
@@ -319,7 +319,7 @@ template <typename Subject>
 scale_element<Subject> scale(float scale_, Subject&& subject);
 ```
 
-### lifetime management
+### Lifetime Management
 
 For `share()`, the element must be allocated as if by `std::make_shared`; otherwise it will throw `std::bad_weak_ptr`.
 
@@ -331,7 +331,7 @@ template <typename Element>
 std::weak_ptr<Element> get(std::shared_ptr<Element> const& ptr);
 ```
 
-### type management
+### Type Management
 
 Transform a type into a different type which offers `element` type interface.
 
@@ -345,7 +345,7 @@ indirect<shared_element<Element>> hold(std::shared_ptr<Element> rhs);
 indirect<shared_element<element>> hold_any(std::shared_ptr<element> rhs);
 ```
 
-### behavior management
+### Behavior Management
 
 Create an element which will intercept key events before the supplied subject handles them. Has public `std::function<bool(key_info)> on_key` member. If this handler returns `true`, the subject element will not receive the event.
 
