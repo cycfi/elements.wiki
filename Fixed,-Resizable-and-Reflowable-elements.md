@@ -23,5 +23,4 @@ Examples of reflowable/resizable elements:
 - Margins 
 
 * A reflowable element is a resizable element that automatically repositions and changes the layouts of its enclosed elements when the size of its parent element or the main window (if it is the main content) changes, constrained by the min and max limits of its children elements.
-
-All reflowable/resizable elements assume the reflowability/resizability of its child element(s)) in both x and y dimensions.
+* Reflowable/resizable elements assume the reflowability/resizability of its child element(s)) in both x and y dimensions.
